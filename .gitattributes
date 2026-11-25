@@ -1,0 +1,4 @@
+# Keep the Unix launcher script working on macOS and Linux
+gradlew text eol=lf
+*.bat text eol=crlf
+*.jar binary

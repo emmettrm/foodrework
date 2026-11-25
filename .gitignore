@@ -1,0 +1,16 @@
+# Gradle build output and caches (recreated automatically)
+.gradle/
+build/
+!gradle/wrapper/gradle-wrapper.jar
+
+# Local test server and world from run-paper
+run/
+
+# IntelliJ IDEA personal settings
+.idea/
+*.iml
+out/
+
+# OS files
+.DS_Store
+Thumbs.db
