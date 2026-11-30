@@ -1,6 +1,0 @@
-name: foodrework
-version: '${version}'
-
-main: io.github.emmett.foodrework.Foodrework
-api-version: '26.3'
-load: POSTWORLD

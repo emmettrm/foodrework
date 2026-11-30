@@ -1,0 +1,12 @@
+{
+  "sources": [
+    {
+      "type": "minecraft:single",
+      "resource": "foodrework:font/harvest_bonus"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "foodrework:font/lumber_bonus"
+    }
+  ]
+}

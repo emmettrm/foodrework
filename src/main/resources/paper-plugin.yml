@@ -1,0 +1,8 @@
+name: foodrework
+version: '${version}'
+
+main: io.github.emmett.foodrework.Foodrework
+# Runs while the server starts, before worlds load. Adds the pause menu button.
+bootstrapper: io.github.emmett.foodrework.FoodreworkBootstrap
+api-version: '26.3'
+load: POSTWORLD

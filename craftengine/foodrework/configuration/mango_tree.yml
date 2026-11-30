@@ -1,0 +1,208 @@
+# The mango tree: real server-side blocks registered by CraftEngine.
+# Textures are in resourcepack/assets/foodrework/textures/block/.
+items:
+  foodrework:mango_log:
+    settings:
+      fuel_time: 300
+      tags:
+        - foodrework:mango_logs
+        - minecraft:logs
+        - minecraft:logs_that_burn
+    data:
+      item_name: <!i>Mango Log
+    model: foodrework:block/mango_log
+    behavior:
+      type: block_item
+      block:
+        loot::template: default:loot_table/self
+        settings::template: default:settings/wood
+        settings::map_color: wood
+        states:
+          template: default:block_state/pillar
+          arguments:
+            pillar_texture_top: foodrework:block/mango_log_top
+            pillar_texture_side: foodrework:block/mango_log
+            pillar_model: foodrework:block/mango_log
+
+  foodrework:mango_planks:
+    settings:
+      fuel_time: 300
+      tags:
+        - minecraft:planks
+        - minecraft:wooden_tool_materials
+    data:
+      item_name: <!i>Mango Planks
+    model: foodrework:block/mango_planks
+    behavior:
+      type: block_item
+      block:
+        settings::template: default:settings/planks
+        settings::map_color: wood
+        loot::template: default:loot_table/self
+        state:
+          model:
+            path: foodrework:block/mango_planks
+            texture: foodrework:block/mango_planks
+          auto_state: solid
+
+  foodrework:mango_sapling:
+    settings:
+      fuel_time: 100
+    data:
+      item_name: <!i>Mango Sapling
+    texture: foodrework:block/mango_sapling
+    behavior:
+      type: block_item
+      block:
+        settings::template: default:settings/sapling
+        behaviors:
+          - type: liquid_flowable_block
+          - type: bush_block
+            bottom_blocks:
+              - minecraft:farmland
+            bottom_block_tags:
+              - minecraft:dirt
+              - minecraft:supports_vegetation
+          - type: sapling_block
+            feature: foodrework:mango_tree
+            bone_meal_success_chance: 0.45
+        loot::template: default:loot_table/self
+        states:
+          properties:
+            stage:
+              type: int
+              default_value: 0
+              min: 0
+              max: 1
+          appearances:
+            default:
+              auto_state: sapling
+              model:
+                path: foodrework:block/mango_sapling
+                generation:
+                  parent: minecraft:block/cross
+                  textures:
+                    cross: foodrework:block/mango_sapling
+
+  foodrework:mango_leaves:
+    material: oak_leaves
+    data:
+      item_name: <!i>Mango Leaves
+    client_bound_data:
+      block_state: foodrework:mango_leaves[persistent=true,waterlogged=false,distance=7]
+    model:
+      type: minecraft:model
+      path: foodrework:block/mango_leaves
+    behavior:
+      type: block_item
+      block:
+        behavior:
+          type: leaves_block
+        loot:
+          template: default:loot_table/leaves
+          arguments:
+            leaves: foodrework:mango_leaves
+            sapling: foodrework:mango_sapling
+        settings:
+          template: default:settings/leaves
+        states:
+          template: default:block_state/leaves
+          arguments:
+            leaves_texture: foodrework:block/mango_leaves
+
+  # The leaves that grow mangoes underneath. The hanging mangoes themselves will come from
+  # the foodrework plugin; this test only checks that the block works.
+  foodrework:mango_fruiting_leaves:
+    material: oak_leaves
+    data:
+      item_name: <!i>Flowering Mango Leaves
+    client_bound_data:
+      block_state: foodrework:mango_fruiting_leaves[persistent=true,waterlogged=false,distance=7]
+    model:
+      type: minecraft:model
+      path: foodrework:block/mango_fruiting_leaves
+    behavior:
+      type: block_item
+      block:
+        behavior:
+          type: leaves_block
+        loot:
+          template: default:loot_table/leaves
+          arguments:
+            leaves: foodrework:mango_fruiting_leaves
+            sapling: foodrework:mango_sapling
+        settings:
+          template: default:settings/leaves
+        states:
+          template: default:block_state/leaves
+          arguments:
+            leaves_texture: foodrework:block/mango_fruiting_leaves
+
+recipes:
+  foodrework:mango_planks:
+    type: shapeless
+    category: building
+    group: planks
+    ingredients:
+      - '#foodrework:mango_logs'
+    result:
+      id: foodrework:mango_planks
+      count: 4
+
+# The tree's shape, in the same format as Minecraft's own trees: a short trunk and a
+# round crown. About 1 in 6 leaves is a flowering leaf.
+configured_feature:
+  foodrework:mango_tree:
+    type: 'minecraft:tree'
+    ignore_vines: true
+    minimum_size:
+      type: 'minecraft:two_layers_feature_size'
+      limit: 1
+      lower_size: 0
+      upper_size: 1
+    below_trunk_provider:
+      type: 'minecraft:rule_based'
+      rules:
+        - if_true:
+            type: 'minecraft:not'
+            predicate:
+              type: 'minecraft:matching_block_tag'
+              tag: 'minecraft:cannot_replace_below_tree_trunk'
+          then:
+            type: 'minecraft:simple'
+            state:
+              id: 'minecraft:dirt'
+    trunk_provider:
+      type: 'minecraft:simple'
+      state:
+        id: 'foodrework:mango_log'
+        properties:
+          axis: 'y'
+    foliage_provider:
+      type: 'minecraft:weighted'
+      entries:
+        - weight: 5
+          data:
+            id: 'foodrework:mango_leaves'
+            properties:
+              distance: '7'
+              persistent: 'false'
+              waterlogged: 'false'
+        - weight: 1
+          data:
+            id: 'foodrework:mango_fruiting_leaves'
+            properties:
+              distance: '7'
+              persistent: 'false'
+              waterlogged: 'false'
+    trunk_placer:
+      type: 'minecraft:straight_trunk_placer'
+      base_height: 4
+      height_rand_a: 2
+      height_rand_b: 0
+    foliage_placer:
+      type: 'minecraft:blob_foliage_placer'
+      radius: 2
+      offset: 0
+      height: 3
+    decorators: []

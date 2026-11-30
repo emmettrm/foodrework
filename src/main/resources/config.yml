@@ -1,0 +1,20 @@
+# How long each food bonus lasts, and how much it multiplies drops by.
+# A decimal multiplier adds a chance of one extra: 1.5 means a 50% chance.
+buffs:
+  harvest:
+    duration-seconds: 180
+    multiplier: 2
+  lumber:
+    duration-seconds: 180
+    multiplier: 1.5
+
+# The corn crop.
+corn:
+  # How often each corn plant gets a chance to grow one stage, in seconds.
+  growth-check-seconds: 30
+  # The chance it grows at each check: on wet farmland (near water) and on dry farmland.
+  # With the defaults, corn on wet farmland takes about 6 minutes to fully grow.
+  grow-chance-hydrated: 0.35
+  grow-chance-dry: 0.15
+  # The chance that breaking grass or ferns by hand drops corn seeds.
+  seed-chance-from-grass: 0.05

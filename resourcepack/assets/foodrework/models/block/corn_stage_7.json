@@ -1,0 +1,6 @@
+{
+  "parent": "foodrework:block/corn_triple_cross",
+  "textures": {
+    "cross": "foodrework:block/corn_stage_7"
+  }
+}
